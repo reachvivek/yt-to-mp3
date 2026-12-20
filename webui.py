@@ -21,54 +21,65 @@ LOCAL_HOSTS = {"127.0.0.1", "localhost"}
 PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4f46e5">
-<title>yt2mp3</title>
+<meta name="theme-color" content="#000000">
+<title>tunepull</title>
 <style>
-:root{color-scheme:light dark;--bg:#f5f6fa;--card:#fff;--line:#e4e6ee;--fg:#14161c;--mute:#6b7280;--acc:#4f46e5;--acc-fg:#fff;--soft:#eceeff;--err:#c62828}
-@media(prefers-color-scheme:dark){:root{--bg:#0d0f14;--card:#161922;--line:#262a36;--fg:#eceef4;--mute:#9aa1b2;--acc:#7c83ff;--acc-fg:#0d0f14;--soft:#1f2340;--err:#ff8a80}}
+:root{color-scheme:light dark;--bg:#fff;--fg:#000;--mute:#595959}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--fg:#fff;--mute:#a6a6a6}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-main{width:100%;max-width:520px;margin:0 auto}
-header{display:flex;align-items:center;gap:12px;margin:8px 0 22px}
-.logo{width:44px;height:44px;border-radius:14px;background:var(--acc);color:var(--acc-fg);display:grid;place-items:center;font-size:22px}
-h1{margin:0;font-size:22px;letter-spacing:-.02em;line-height:1.1}
-header p{margin:2px 0 0;color:var(--mute);font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:16px/1.45 ui-monospace,"SF Mono",Menlo,Consolas,monospace;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main{width:100%;max-width:560px;margin:0 auto}
+header{margin:10px 0 28px}
+h1{margin:0;font:900 clamp(48px,17vw,88px)/.85 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.06em}
+h1 span{display:inline-block;background:var(--fg);color:var(--bg);padding:0 .08em;margin-left:.04em}
+header p{margin:14px 0 0;color:var(--mute);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.card{border:2px solid var(--fg);background:var(--bg);padding:16px;box-shadow:6px 6px 0 var(--fg)}
+.lbl{display:block;margin:18px 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.lbl:first-child{margin-top:0}
+.lbl i{font-style:normal;color:var(--mute);font-weight:400}
 .field{position:relative}
-input[type=url]{width:100%;height:54px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;padding:0 84px 0 16px}
-input[type=url]:focus{outline:2px solid var(--acc);outline-offset:1px}
-#paste{position:absolute;right:6px;top:6px;height:42px;padding:0 14px;border:0;border-radius:10px;background:var(--soft);color:var(--acc);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
-.lbl{margin:16px 2px 8px;color:var(--mute);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:var(--bg);border-radius:14px;padding:4px;border:1px solid var(--line)}
+input[type=url],input[type=text]{width:100%;height:54px;border:2px solid var(--fg);border-radius:0;background:var(--bg);color:var(--fg);font:inherit;padding:0 14px}
+#url{padding-right:96px}
+input:focus{outline:3px solid var(--fg);outline-offset:2px}
+#paste{position:absolute;right:6px;top:6px;height:42px;padding:0 12px;border:0;border-radius:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid var(--fg)}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label{display:grid;place-items:center;height:44px;border-radius:10px;font-weight:600;font-size:15px;color:var(--mute);cursor:pointer}
-.seg input:checked+label{background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.18)}
-.seg input:focus-visible+label{outline:2px solid var(--acc)}
-#go{width:100%;height:56px;margin-top:18px;border:0;border-radius:16px;background:var(--acc);color:var(--acc-fg);font:inherit;font-weight:700;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
-#go:active{transform:scale(.99)}
-#go:disabled{opacity:.7;cursor:wait}
+.seg label{display:grid;place-items:center;height:46px;font-weight:700;font-size:14px;cursor:pointer;border-left:2px solid var(--fg)}
+.seg label:first-of-type{border-left:0}
+.seg input:checked+label{background:var(--fg);color:var(--bg)}
+.seg input:focus-visible+label{text-decoration:underline}
+#go{width:100%;height:60px;margin-top:22px;border:2px solid var(--fg);border-radius:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:800;font-size:16px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+#go:active{transform:translate(3px,3px)}
+#go:disabled{cursor:wait;background:var(--bg);color:var(--fg)}
 .spin{width:18px;height:18px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:r .7s linear infinite}
 @keyframes r{to{transform:rotate(360deg)}}
-.msg{min-height:22px;margin:12px 4px 0;font-size:14px;color:var(--mute);text-align:center}
-.msg.err{color:var(--err)}
-#list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
-.row{display:flex;gap:12px;align-items:center}
-.art{flex:none;width:48px;height:48px;border-radius:12px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-size:22px}
-.t{font-weight:650;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.m{color:var(--mute);font-size:13px;margin-top:2px}
-audio{width:100%;height:44px;margin-top:12px}
-a.dl{display:flex;align-items:center;justify-content:center;height:48px;margin-top:10px;border-radius:12px;background:var(--soft);color:var(--acc);text-decoration:none;font-weight:700}
-.empty{text-align:center;color:var(--mute);font-size:14px;margin-top:22px}
-footer{margin-top:28px;text-align:center;color:var(--mute);font-size:12px}
+.msg{min-height:22px;margin:14px 0 0;font-size:13px;text-align:center;color:var(--mute)}
+.msg.err{color:var(--fg);font-weight:700}
+.msg.err::before{content:"✕ "}
+#list{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:20px}
+#list .card{box-shadow:4px 4px 0 var(--fg)}
+.row{display:flex;gap:12px;align-items:flex-start}
+.art{flex:none;width:44px;height:44px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:20px}
+.t{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:17px;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m{color:var(--mute);font-size:12px;margin-top:3px}
+audio{width:100%;height:44px;margin-top:14px;filter:grayscale(1)}
+a.dl{display:flex;align-items:center;justify-content:center;height:48px;margin-top:12px;border:2px solid var(--fg);color:var(--fg);text-decoration:none;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+a.dl:active{background:var(--fg);color:var(--bg)}
+.empty{text-align:center;color:var(--mute);font-size:13px;margin-top:30px}
+footer{margin-top:30px;text-align:center;color:var(--mute);font-size:11px;letter-spacing:.04em}
+@media(min-width:640px){body{padding-top:48px}.card{padding:22px}}
 </style></head><body><main>
-<header><div class="logo">♪</div><div><h1>yt2mp3</h1><p>YouTube link in, MP3 out.</p></div></header>
+<header><h1>tune<span>pull</span></h1><p>YouTube link in. MP3 out.</p></header>
 <form id="f" class="card" autocomplete="off">
+  <label class="lbl" for="url">YouTube link</label>
   <div class="field">
-    <input id="url" type="url" inputmode="url" enterkeyhint="go" autocapitalize="off" spellcheck="false" required placeholder="Paste YouTube link" aria-label="YouTube link">
+    <input id="url" type="url" inputmode="url" enterkeyhint="next" autocapitalize="off" spellcheck="false" required placeholder="https://youtu.be/...">
     <button id="paste" type="button">Paste</button>
   </div>
-  <div class="lbl">Quality</div>
+  <label class="lbl" for="name">Save as <i>(optional)</i></label>
+  <input id="name" type="text" maxlength="80" enterkeyhint="go" autocapitalize="off" spellcheck="false" placeholder="Custom file name">
+  <span class="lbl">Quality (kbps)</span>
   <div class="seg" role="radiogroup" aria-label="Quality">
     <input type="radio" name="q" id="q128" value="128"><label for="q128">128</label>
     <input type="radio" name="q" id="q192" value="192" checked><label for="q192">192</label>
@@ -76,16 +87,16 @@ footer{margin-top:28px;text-align:center;color:var(--mute);font-size:12px}
     <input type="radio" name="q" id="q320" value="320"><label for="q320">320</label>
     <input type="radio" name="q" id="qbest" value="best"><label for="qbest">Best</label>
   </div>
-  <button id="go" type="submit">Convert to MP3</button>
+  <button id="go" type="submit">Pull MP3</button>
   <div id="msg" class="msg" role="status" aria-live="polite"></div>
 </form>
 <ul id="list"></ul>
-<p id="empty" class="empty">Your converted files will show up here.</p>
+<p id="empty" class="empty">Nothing pulled yet.</p>
 <footer>Single videos only. Convert content you own or have permission to download.</footer>
 </main>
 <script>
 const $=s=>document.querySelector(s);
-const form=$('#f'),url=$('#url'),btn=$('#go'),msg=$('#msg'),list=$('#list'),paste=$('#paste'),empty=$('#empty');
+const form=$('#f'),url=$('#url'),nm=$('#name'),btn=$('#go'),msg=$('#msg'),list=$('#list'),paste=$('#paste'),empty=$('#empty');
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const say=(t,err)=>{msg.textContent=t;msg.className='msg'+(err?' err':'')};
 if(!(navigator.clipboard&&navigator.clipboard.readText))paste.hidden=true;
@@ -99,19 +110,23 @@ function add(d){
   li.append(row,a,dl);list.prepend(li);empty.hidden=true;
 }
 form.onsubmit=async e=>{
-  e.preventDefault();btn.disabled=true;btn.replaceChildren(el('span','spin'),document.createTextNode('Converting…'));say('');
+  e.preventDefault();btn.disabled=true;btn.replaceChildren(el('span','spin'),document.createTextNode('Pulling…'));say('');
   try{
-    const r=await fetch('/api/convert',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url.value.trim(),quality:form.q.value})});
+    const r=await fetch('/api/convert',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url.value.trim(),quality:form.q.value,name:nm.value.trim()})});
     const d=await r.json();
     if(!r.ok)throw new Error(d.error||'Conversion failed');
-    add(d);url.value='';say('Done ✓');
+    add(d);url.value='';nm.value='';say('Done.');
   }catch(err){say(err.message,true)}
-  btn.disabled=false;btn.textContent='Convert to MP3';
+  btn.disabled=false;btn.textContent='Pull MP3';
 };
 </script></body></html>"""
 
 
-def convert(url, quality):
+def clean_name(n):
+    return re.sub(r'[\\/:*?"<>|\x00-\x1f]', "", n or "").strip(" .")[:80]
+
+
+def convert(url, quality, name=""):
     host = (urlparse(url).hostname or "").lower()
     if host not in YT_HOSTS:
         raise ValueError("Please enter a valid YouTube link.")
@@ -119,10 +134,10 @@ def convert(url, quality):
         quality = parse_quality(quality)
     except argparse.ArgumentTypeError as e:
         raise ValueError(str(e))
-    with yt_dlp.YoutubeDL(build_opts(OUT, quality, playlist=False, quiet=True, suffix=f" [{uuid.uuid4().hex[:8]}]")) as ydl:
+    with yt_dlp.YoutubeDL(build_opts(OUT, quality, playlist=False, quiet=True, suffix=f" [{uuid.uuid4().hex[:8]}]", name=clean_name(name))) as ydl:
         info = ydl.extract_info(url, download=True)
         path = Path(ydl.prepare_filename(info)).with_suffix(".mp3")
-    return {"title": info.get("title"), "channel": info.get("channel"), "file": path.name,
+    return {"title": clean_name(name) or info.get("title"), "channel": info.get("channel"), "file": path.name,
             "size": path.stat().st_size,
             "quality": "Best (VBR)" if quality == "0" else f"{quality} kbps"}
 
@@ -176,7 +191,8 @@ class Handler(BaseHTTPRequestHandler):
             data, status = data[start:end + 1], 206
             headers["Content-Range"] = f"bytes {start}-{end}/{total}"
         if "dl=1" in (parsed.query or ""):
-            headers["Content-Disposition"] = f"attachment; filename*=UTF-8''{quote(p.name)}"
+            dl_name = re.sub(r" \[[0-9a-f]{8}\](?=\.mp3$)", "", p.name)
+            headers["Content-Disposition"] = f"attachment; filename*=UTF-8''{quote(dl_name)}"
         self._send(status, data, "audio/mpeg", headers)
 
     def do_POST(self):
@@ -184,7 +200,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(403, {"error": "forbidden"})
         try:
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
-            self._json(200, convert(str(body.get("url", "")), str(body.get("quality", "192"))))
+            self._json(200, convert(str(body.get("url", "")), str(body.get("quality", "192")), str(body.get("name", ""))))
         except (ValueError, json.JSONDecodeError) as e:
             self._json(400, {"error": str(e) or "Bad request"})
         except yt_dlp.utils.DownloadError as e:

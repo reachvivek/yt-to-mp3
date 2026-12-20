@@ -1,4 +1,4 @@
-# yt-to-mp3
+# tunepull
 
 Small Python CLI that downloads YouTube audio as MP3 using [yt-dlp](https://github.com/yt-dlp/yt-dlp) and ffmpeg.
 

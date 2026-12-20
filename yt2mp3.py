@@ -16,12 +16,12 @@ def check_ffmpeg():
         sys.exit("ffmpeg not found. Install it (macOS: brew install ffmpeg, Debian: apt install ffmpeg).")
 
 
-def build_opts(out_dir, quality="192", playlist=False, quiet=False, suffix=""):
+def build_opts(out_dir, quality="192", playlist=False, quiet=False, suffix="", name=None):
     out_dir = Path(out_dir).expanduser()
     out_dir.mkdir(parents=True, exist_ok=True)
     return {
         "format": "bestaudio/best",
-        "outtmpl": str(out_dir / ("%(title).80s" + suffix + ".%(ext)s")),
+        "outtmpl": str(out_dir / ((name.replace("%", "%%") if name else "%(title).80s") + suffix + ".%(ext)s")),
         "noplaylist": not playlist,
         "postprocessors": [
             {"key": "FFmpegExtractAudio", "preferredcodec": "mp3", "preferredquality": quality},
